@@ -1,0 +1,11 @@
+services:
+  tasty-scraper:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      # Not needed: tasty.co answers your own connection. Set it only to send
+      # every request through a proxy of your own.
+      # - TASTY_PROXY=http://user:pass@host:port
